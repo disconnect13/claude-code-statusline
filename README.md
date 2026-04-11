@@ -1,21 +1,39 @@
-# Claude Code Status Line
+<p align="center">
+  <img src="StatusLineClaudeCodeScreenshot.png" width="700" alt="Claude Code Status Line in action" />
+</p>
 
-A rich terminal status bar for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that shows token usage, context window, agent ecosystem, and weekly limits at a glance.
+<h1 align="center">Claude Code Status Line</h1>
 
-![Claude Code Status Line](StatusLineClaudeCodeScreenshot.png)
+<p align="center">
+  Real-time token, context &amp; agent dashboard for Claude Code.<br/>
+  Zero polling. Pure stdin. Built for power users.
+</p>
 
-**Built for Claude Max 20x plan.** The default token limit (250M) was manually calibrated through testing on the Max 20x plan. If you're on a different plan, override via the `CLAUDE_TOKEN_LIMIT` environment variable.
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-supported-brightgreen?style=flat-square" alt="macOS" />
+  <img src="https://img.shields.io/badge/Linux-supported-brightgreen?style=flat-square" alt="Linux" />
+  <img src="https://img.shields.io/github/license/disconnect13/claude-code-statusline?style=flat-square" alt="License" />
+  <img src="https://img.shields.io/github/stars/disconnect13/claude-code-statusline?style=flat-square" alt="Stars" />
+</p>
+
+---
+
+## Why This Exists
+
+Claude Code doesn't show you how much of your token window you've burned, how close you are to rate limits, or how many agents are running. You're flying blind. This script gives you a persistent heads-up display so you know exactly where you stand, every single message.
+
+**Built for Claude Max 20x plan.** The default token limit (250M) was manually calibrated through testing. If you're on a different plan, override via the `CLAUDE_TOKEN_LIMIT` environment variable.
 
 ## What You Get
 
 | Segment | Description |
 |---------|-------------|
-| **Token Usage** | 5-hour window percentage with 5-block visual bar + time remaining |
-| **Context Window** | Percentage used, color-coded green / yellow / red |
-| **Agent Ecosystem** | Running / session-spawned / total agents |
-| **Weekly Usage** | 7-day limit percentage with visual bar |
+| **⚡ Token Usage** | 5-hour window percentage with 5-block visual bar + time remaining |
+| **🧠 Context Window** | Percentage used, color-coded green / yellow / red |
+| **🤖 Agent Ecosystem** | Running / session-spawned / total agents |
+| **📅 Weekly Usage** | 7-day limit percentage with visual bar |
 
-All data is pulled in real-time from Claude Code's stdin JSON payload. No polling, no external API calls.
+All data is pulled in real-time from Claude Code's stdin JSON payload. No polling, no external API calls, no background daemons.
 
 ## Requirements
 
@@ -26,7 +44,7 @@ All data is pulled in real-time from Claude Code's stdin JSON payload. No pollin
 
 ## Install
 
-### One-liner
+### Quick Start
 
 ```bash
 git clone https://github.com/disconnect13/claude-code-statusline.git

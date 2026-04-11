@@ -12,8 +12,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-supported-brightgreen?style=flat-square" alt="macOS" />
   <img src="https://img.shields.io/badge/Linux-supported-brightgreen?style=flat-square" alt="Linux" />
-  <img src="https://img.shields.io/github/license/disconnect13/claude-code-statusline?style=flat-square" alt="License" />
-  <img src="https://img.shields.io/github/stars/disconnect13/claude-code-statusline?style=flat-square" alt="Stars" />
+  <img src="https://img.shields.io/github/license/disconnect13/claude-code-statusline?style=flat-square&v=2" alt="License" />
+  <img src="https://img.shields.io/github/stars/disconnect13/claude-code-statusline?style=flat-square&v=2" alt="Stars" />
 </p>
 
 ---

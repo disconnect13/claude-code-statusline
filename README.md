@@ -24,7 +24,7 @@ What you see at a glance:
 ⚡ 47% ██░░░ 1h37m │ 🧠 14% │ 🤖 4·5·46 │ 📅 ██░░░ 47%
 ```
 
-Token burn with time remaining, context window, running/spawned/total agents, weekly limit. All from Claude Code's native stdin payload.
+Token burn rate, time remaining, context window, agent count (running/spawned/total), and weekly usage. All from Claude Code's native stdin payload, no API calls.
 
 ## What You Get
 

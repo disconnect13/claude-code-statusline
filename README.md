@@ -39,7 +39,11 @@ No external API calls. No background processes. No daemons.
 
 ## Quick Start
 
-One command:
+```bash
+curl -fsSL https://raw.githubusercontent.com/disconnect13/claude-code-statusline/main/install.sh | bash -s -- --yes
+```
+
+Prefer to review before running? Clone instead:
 
 ```bash
 git clone https://github.com/disconnect13/claude-code-statusline.git

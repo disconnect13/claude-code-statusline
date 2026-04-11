@@ -8,6 +8,14 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 TARGET_DIR="$HOME/.claude/scripts"
 TARGET_FILE="$TARGET_DIR/statusline.sh"
 SETTINGS_FILE="$HOME/.claude/settings.json"
+AUTO_YES=false
+
+# Parse flags
+for arg in "$@"; do
+  case "$arg" in
+    --yes|-y) AUTO_YES=true ;;
+  esac
+done
 
 echo "claude-code-statusline installer"
 echo "================================"
@@ -27,10 +35,12 @@ if [ -f "$TARGET_FILE" ]; then
 fi
 echo "  2. Add statusLine config to $SETTINGS_FILE"
 echo ""
-read -rp "Continue? [y/N] " confirm
-if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
-  echo "Cancelled."
-  exit 0
+if [ "$AUTO_YES" = false ]; then
+  read -rp "Continue? [y/N] " confirm
+  if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
+    echo "Cancelled."
+    exit 0
+  fi
 fi
 
 # Create target directory
@@ -42,8 +52,14 @@ if [ -f "$TARGET_FILE" ]; then
   echo "Backed up existing statusline.sh to statusline.sh.bak"
 fi
 
-# Copy script
-cp "$SCRIPT_DIR/statusline.sh" "$TARGET_FILE"
+# Copy or download statusline.sh
+REPO_URL="https://raw.githubusercontent.com/disconnect13/claude-code-statusline/main/statusline.sh"
+if [ -f "$SCRIPT_DIR/statusline.sh" ]; then
+  cp "$SCRIPT_DIR/statusline.sh" "$TARGET_FILE"
+else
+  echo "Downloading statusline.sh from GitHub..."
+  curl -fsSL "$REPO_URL" -o "$TARGET_FILE"
+fi
 chmod +x "$TARGET_FILE"
 echo "Installed statusline.sh to $TARGET_DIR/"
 

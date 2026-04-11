@@ -1,12 +1,11 @@
 <p align="center">
-  <img src="claude-code-statusline_1200x630.png" width="700" alt="Claude Code Status Line in action" />
+  <img src=".github/assets/claude-code-statusline_1200x630.png" width="700" alt="Claude Code Status Line in action" />
 </p>
 
 <h1 align="center">Claude Code Status Line</h1>
 
 <p align="center">
-  The only Claude Code statusline that tracks your agent ecosystem.<br/>
-  Running agents, session count, and token burn — at a glance.<br/>
+  The only Claude Code statusline that tracks your entire agent ecosystem.<br/>
   Pure stdin. Zero polling. Zero daemons.
 </p>
 
@@ -19,50 +18,37 @@
 
 ---
 
-## Why This Exists
+What you see at a glance:
 
-Claude Code doesn't show you how many agents are running, which ones finished, or how large your agent ecosystem is. It also hides your token burn rate, rate limit proximity, and context window usage. You're flying blind.
+```
+ 2/5 agents  |  78% (2h14m)  |  ctx 45%  |  week 62%
+```
 
-This gives you everything in one persistent status line.
+Running agents, token burn with time remaining, context window pressure, weekly limit. All from Claude Code's native stdin payload.
 
 ## What You Get
 
-| Segment | Description |
-|---------|-------------|
-| **🤖 Agent Ecosystem** | Running now / spawned this session / total available. No other statusline tracks this. |
-| **⚡ Token Usage** | 5-hour window percentage with 5-block visual bar + time remaining |
-| **🧠 Context Window** | Percentage used, color-coded green / yellow / red |
-| **📅 Weekly Usage** | 7-day limit percentage with visual bar |
+| Segment | What it shows |
+|---------|---------------|
+| **Agent Ecosystem** | Running now / spawned this session / total available |
+| **Token Usage** | 5-hour window percentage with visual bar + time remaining |
+| **Context Window** | Percentage used, color-coded green / yellow / red |
+| **Weekly Usage** | 7-day limit percentage with visual bar |
 
-All data is pulled in real-time from Claude Code's stdin JSON payload. No polling, no external API calls, no background daemons.
+No external API calls. No background processes. No daemons.
 
-## How Agent Tracking Works
+## Quick Start
 
-The status line shows three numbers for your agent ecosystem: **running · spawned · total**.
-
-- **Running** — agents actively executing right now (spawned minus completed, parsed from your session transcript)
-- **Spawned** — total Agent tool calls in the current session
-- **Total** — your full agent ecosystem: built-in Claude Code agents + plugin agents + custom agents from `~/.claude/agents/`
-
-This works with any Claude Code setup. If you use subagents (Agent tool), your running and spawned counts update in real-time. The total reflects everything available in your environment.
-
-## Requirements
-
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (CLI or desktop)
-- `bash`
-- `python3`
-- (Optional) [`ccusage`](https://github.com/ryoppippi/ccusage) for token data fallback when stdin rate limits are unavailable
-
-## Install
-
-### Quick Start
+One command:
 
 ```bash
 git clone https://github.com/disconnect13/claude-code-statusline.git
 cd claude-code-statusline && bash install.sh
 ```
 
-### Manual
+Restart Claude Code. The status bar appears immediately.
+
+### Manual Install
 
 ```bash
 mkdir -p ~/.claude/scripts
@@ -70,26 +56,51 @@ cp statusline.sh ~/.claude/scripts/statusline.sh
 chmod +x ~/.claude/scripts/statusline.sh
 ```
 
-Then add to `~/.claude/settings.json`:
+Add to `~/.claude/settings.json`:
 
 ```json
 {
   "statusLine": {
     "type": "command",
-    "command": "/full/path/to/home/.claude/scripts/statusline.sh"
+    "command": "/full/path/to/.claude/scripts/statusline.sh"
   }
 }
 ```
 
-Replace `/full/path/to/home` with your actual home directory (e.g., `/Users/yourname` on macOS or `/home/yourname` on Linux).
+Replace `/full/path/to` with your actual home directory path.
 
-Restart Claude Code to see the status bar.
+## Why This Exists
+
+Claude Code doesn't show you how many agents are running, which ones finished, or how large your agent ecosystem is. It hides your token burn rate, rate limit proximity, and context window usage.
+
+You're flying blind. This fixes that.
 
 ## How It Works
 
 Claude Code invokes the script after each assistant message, passing a JSON payload on stdin with `context_window`, `rate_limits`, and `transcript_path` data. The script parses this with python3 and renders ANSI-colored output.
 
 Token data comes from stdin's `rate_limits.five_hour` when available. If not present (older Claude Code versions or certain configurations), falls back to the `ccusage` CLI with a 30-second cache TTL and async background refresh so the status bar never blocks.
+
+### How Agent Tracking Works
+
+The status line shows three numbers for your agent ecosystem: **running / spawned / total**.
+
+- **Running**: agents actively executing right now (spawned minus completed, parsed from your session transcript)
+- **Spawned**: total Agent tool calls in the current session
+- **Total**: your full agent ecosystem (built-in Claude Code agents + plugin agents + custom agents from `~/.claude/agents/`)
+
+This works with any Claude Code setup. If you use subagents (Agent tool), running and spawned counts update in real time. The total reflects everything available in your environment.
+
+## Comparison
+
+| Feature | Default Claude Code | This statusline |
+|---------|-------------------|-----------------|
+| Token burn rate | Hidden | Percentage + time remaining |
+| Context window | Hidden | Color-coded percentage |
+| Weekly limit | Hidden | Percentage with visual bar |
+| Agent tracking | None | Running / spawned / total |
+| Daemons required | N/A | Zero |
+| Dependencies | N/A | bash + python3 |
 
 ## Customization
 
@@ -119,6 +130,13 @@ Edit the color variables near the top of `statusline.sh` to customize.
 - **Yellow**: 50-79% usage
 - **Red**: 80%+ usage
 
+## Requirements
+
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (CLI or desktop)
+- `bash`
+- `python3`
+- (Optional) [`ccusage`](https://github.com/ryoppippi/ccusage) for token data fallback when stdin rate limits are unavailable
+
 ## Uninstall
 
 ```bash
@@ -132,6 +150,10 @@ Remove the `statusLine` key from `~/.claude/settings.json`.
 - **macOS**: Fully supported
 - **Linux**: Fully supported (portable `stat` handling)
 - **Windows (WSL)**: Should work under WSL with bash and python3
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 

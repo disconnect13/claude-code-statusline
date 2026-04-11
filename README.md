@@ -2,7 +2,7 @@
 
 A rich terminal status bar for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that shows token usage, context window, agent ecosystem, and weekly limits at a glance.
 
-![Claude Code Status Line](screenshot.png)
+![Claude Code Status Line](StatusLineClaudeCodeScreenshot.png)
 
 **Built for Claude Max 20x plan.** The default token limit (250M) was manually calibrated through testing on the Max 20x plan. If you're on a different plan, override via the `CLAUDE_TOKEN_LIMIT` environment variable.
 

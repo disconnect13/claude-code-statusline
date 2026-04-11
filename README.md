@@ -4,6 +4,8 @@ A rich terminal status bar for [Claude Code](https://docs.anthropic.com/en/docs/
 
 ![Claude Code Status Line](screenshot.png)
 
+**Built for Claude Max 20x plan.** The default token limit (250M) was manually calibrated through testing on the Max 20x plan. If you're on a different plan, override via the `CLAUDE_TOKEN_LIMIT` environment variable.
+
 ## What You Get
 
 | Segment | Description |
@@ -66,7 +68,7 @@ Token data comes from stdin's `rate_limits.five_hour` when available. If not pre
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `CLAUDE_TOKEN_LIMIT` | `250000000` | Token limit for percentage calculation |
+| `CLAUDE_TOKEN_LIMIT` | `250000000` | 5-hour token limit for your plan (default = Max 20x, manually verified) |
 | `CLAUDE_BUILTIN_AGENTS` | `5` | Number of built-in agent types in total count |
 
 ### Color Palette

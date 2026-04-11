@@ -4,6 +4,9 @@
 #
 # Shows: token usage %, context window %, agent ecosystem, weekly limits
 #
+# Default token limit (250M) is calibrated for the Claude Max 20x plan.
+# Override via CLAUDE_TOKEN_LIMIT env var for other plans.
+#
 # Claude Code invokes this script after each assistant message,
 # permission change, or vim toggle (event-driven, debounced 300ms).
 #
@@ -29,7 +32,7 @@ Options:
   --version, -v    Show version number
 
 Environment variables:
-  CLAUDE_TOKEN_LIMIT      Override default token limit (default: 250000000)
+  CLAUDE_TOKEN_LIMIT      Token limit for your plan (default: 250000000 = Max 20x)
   CLAUDE_BUILTIN_AGENTS   Number of built-in agent types (default: 5)
 
 Install: Add to ~/.claude/settings.json:

@@ -5,8 +5,9 @@
 <h1 align="center">Claude Code Status Line</h1>
 
 <p align="center">
-  Real-time token, context &amp; agent dashboard for Claude Code.<br/>
-  Zero polling. Pure stdin. Built for power users.
+  The only Claude Code statusline that tracks your agent ecosystem.<br/>
+  Running agents, session count, and token burn — at a glance.<br/>
+  Pure stdin. Zero polling. Zero daemons.
 </p>
 
 <p align="center">
@@ -20,20 +21,30 @@
 
 ## Why This Exists
 
-Claude Code doesn't show you how much of your token window you've burned, how close you are to rate limits, or how many agents are running. You're flying blind. This script gives you a persistent heads-up display so you know exactly where you stand, every single message.
+Claude Code doesn't show you how many agents are running, which ones finished, or how large your agent ecosystem is. It also hides your token burn rate, rate limit proximity, and context window usage. You're flying blind.
 
-**Built for Claude Max 20x plan.** The default token limit (250M) was manually calibrated through testing. If you're on a different plan, override via the `CLAUDE_TOKEN_LIMIT` environment variable.
+This gives you everything in one persistent status line.
 
 ## What You Get
 
 | Segment | Description |
 |---------|-------------|
+| **🤖 Agent Ecosystem** | Running now / spawned this session / total available. No other statusline tracks this. |
 | **⚡ Token Usage** | 5-hour window percentage with 5-block visual bar + time remaining |
 | **🧠 Context Window** | Percentage used, color-coded green / yellow / red |
-| **🤖 Agent Ecosystem** | Running / session-spawned / total agents |
 | **📅 Weekly Usage** | 7-day limit percentage with visual bar |
 
 All data is pulled in real-time from Claude Code's stdin JSON payload. No polling, no external API calls, no background daemons.
+
+## How Agent Tracking Works
+
+The status line shows three numbers for your agent ecosystem: **running · spawned · total**.
+
+- **Running** — agents actively executing right now (spawned minus completed, parsed from your session transcript)
+- **Spawned** — total Agent tool calls in the current session
+- **Total** — your full agent ecosystem: built-in Claude Code agents + plugin agents + custom agents from `~/.claude/agents/`
+
+This works with any Claude Code setup. If you use subagents (Agent tool), your running and spawned counts update in real-time. The total reflects everything available in your environment.
 
 ## Requirements
 
@@ -86,7 +97,7 @@ Token data comes from stdin's `rate_limits.five_hour` when available. If not pre
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `CLAUDE_TOKEN_LIMIT` | `250000000` | 5-hour token limit for your plan (default = Max 20x, manually verified) |
+| `CLAUDE_TOKEN_LIMIT` | `250000000` | 5-hour token limit for your plan. Default is calibrated for Claude Max 20x (250M tokens, manually verified). Override for other plans. |
 | `CLAUDE_BUILTIN_AGENTS` | `5` | Number of built-in agent types in total count |
 
 ### Color Palette

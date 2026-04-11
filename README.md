@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="StatusLine4ClaudeCode.png" width="700" alt="Claude Code Status Line in action" />
+  <img src="claude-code-statusline_1200x630.png" width="700" alt="Claude Code Status Line in action" />
 </p>
 
 <h1 align="center">Claude Code Status Line</h1>

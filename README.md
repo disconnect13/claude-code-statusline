@@ -21,10 +21,10 @@
 What you see at a glance:
 
 ```
- 2/5 agents  |  78% (2h14m)  |  ctx 45%  |  week 62%
+⚡ 47% ██░░░ 1h37m │ 🧠 14% │ 🤖 4·5·46 │ 📅 ██░░░ 47%
 ```
 
-Running agents, token burn with time remaining, context window pressure, weekly limit. All from Claude Code's native stdin payload.
+Token burn with time remaining, context window, running/spawned/total agents, weekly limit. All from Claude Code's native stdin payload.
 
 ## What You Get
 

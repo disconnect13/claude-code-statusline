@@ -16,7 +16,7 @@
 #   - Rate limit %      (from stdin JSON rate_limits, fallback to ccusage cache)
 #   - Weekly (7-day) %  (from stdin JSON rate_limits.seven_day)
 
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 # --- Help / Version flags ---
 case "${1:-}" in

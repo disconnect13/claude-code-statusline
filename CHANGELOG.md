@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] - 2026-04-12
+
+### Fixed
+- Portable Unicode rendering for macOS default bash 3.2 (contributed by @opepin)
+- Context window percentage now displays with color (green/yellow/red) as intended
+- Resolved ShellCheck CI warnings for unused variable false positives
+
 ## [1.0.0] - 2026-04-11
 
 ### Added

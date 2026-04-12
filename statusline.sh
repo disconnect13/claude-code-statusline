@@ -156,12 +156,14 @@ if [ -n "$CTX_PCT" ] && [ "$CTX_PCT" != "" ]; then
   else
     CTX_CLR="$GRN"
   fi
-  CTX_PART=" ${DIM}|${RST} ${BRAIN} ${CTX_PCT}%"
+  CTX_PART=" ${DIM}|${RST} ${BRAIN} ${CTX_CLR}${CTX_PCT}%${RST}"
 fi
 
 # --- System agent total (cached 5min) ---
 AGENT_TOTAL_CACHE="/tmp/claude-statusline-agent-total.txt"
 AGENT_TOTAL_TTL=300
+# shellcheck disable=SC2034
+# BUILTIN_AGENTS is read by python3 subprocess via os.environ
 BUILTIN_AGENTS="${CLAUDE_BUILTIN_AGENTS:-5}"
 SYSTEM_AGENTS=""
 if [ -f "$AGENT_TOTAL_CACHE" ]; then

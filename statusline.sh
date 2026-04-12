@@ -132,6 +132,12 @@ except:
 
 IFS='|' read -r CTX_PCT SESSION_AGENTS RUNNING_AGENTS RL_PCT RL_REMAINING WK_PCT <<< "$PARSED"
 
+# --- Unicode characters (printf hex bytes: portable across bash 3.2/macOS) ---
+BRAIN=$(printf '\xf0\x9f\xa7\xa0')   # 🧠 U+1F9E0
+ROBOT=$(printf '\xf0\x9f\xa4\x96')   # 🤖 U+1F916
+DOT=$(printf '\xc2\xb7')             # · U+00B7
+HOURGLASS=$(printf '\xe2\x8f\xb3')   # ⏳ U+23F3
+
 # --- Color palette (muted, dark-theme friendly) ---
 DIM=$'\033[2m'
 RST=$'\033[0m'
@@ -150,7 +156,7 @@ if [ -n "$CTX_PCT" ] && [ "$CTX_PCT" != "" ]; then
   else
     CTX_CLR="$GRN"
   fi
-  CTX_PART=" ${DIM}|${RST} \U0001f9e0 ${CTX_PCT}%"
+  CTX_PART=" ${DIM}|${RST} ${BRAIN} ${CTX_PCT}%"
 fi
 
 # --- System agent total (cached 5min) ---
@@ -202,9 +208,9 @@ TOTAL_AGENTS=$(( ${SYSTEM_AGENTS:-0} + ${CUSTOM_AGENTS:-0} ))
 AGENT_SPAWNED="${SESSION_AGENTS:-0}"
 AGENT_RUNNING="${RUNNING_AGENTS:-0}"
 if [ "$AGENT_RUNNING" -gt 0 ] 2>/dev/null; then
-  ECO_PART=" ${DIM}|${RST} \U0001f916 ${CRL}${AGENT_RUNNING}${RST}${DIM}\u00b7${RST}${AGENT_SPAWNED}${DIM}\u00b7${RST}${TOTAL_AGENTS}"
+  ECO_PART=" ${DIM}|${RST} ${ROBOT} ${CRL}${AGENT_RUNNING}${RST}${DIM}${DOT}${RST}${AGENT_SPAWNED}${DIM}${DOT}${RST}${TOTAL_AGENTS}"
 else
-  ECO_PART=" ${DIM}|${RST} \U0001f916 ${AGENT_SPAWNED}${DIM}\u00b7${RST}${TOTAL_AGENTS}"
+  ECO_PART=" ${DIM}|${RST} ${ROBOT} ${AGENT_SPAWNED}${DIM}${DOT}${RST}${TOTAL_AGENTS}"
 fi
 
 # --- Token usage bar renderer ---
@@ -259,7 +265,7 @@ if [ -n "$RL_PCT" ] && [ "$RL_PCT" != "" ]; then
 fi
 
 if [ -z "$TOKEN_PART" ]; then
-  TOKEN_PART="\u23f3"
+  TOKEN_PART="$HOURGLASS"
   if [ -f "$CACHE_FILE" ]; then
     TOKEN_PART=$(cat "$CACHE_FILE")
     CACHE_AGE=$(( $(date +%s) - $(file_mtime "$CACHE_FILE") ))

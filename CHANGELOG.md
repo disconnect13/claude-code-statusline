@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 2026-04-14
+
+### Fixed
+- Agent count now deduplicates across plugin and custom agents
+- Non-agent `.md` files in `~/.claude/agents/` (protocol docs, config files) are excluded from count
+- Default built-in agent count changed from 5 to 4 (statusline-setup is a system utility, not a user agent)
+
+### Added
+- Project-level agent counting: agents defined in `./agents/` subdirectories are now included in the total
+- Smarter counting logic handles overlapping agent definitions across plugins, custom, and project scopes
+
 ## [1.0.1] - 2026-04-12
 
 ### Fixed

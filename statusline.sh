@@ -16,7 +16,7 @@
 #   - Rate limit %      (from stdin JSON rate_limits, fallback to ccusage cache)
 #   - Weekly (7-day) %  (from stdin JSON rate_limits.seven_day)
 
-VERSION="1.0.1"
+VERSION="1.1.0"
 
 # --- Help / Version flags ---
 case "${1:-}" in
@@ -33,7 +33,7 @@ Options:
 
 Environment variables:
   CLAUDE_TOKEN_LIMIT      Token limit for your plan (default: 250000000 = Max 20x)
-  CLAUDE_BUILTIN_AGENTS   Number of built-in agent types (default: 5)
+  CLAUDE_BUILTIN_AGENTS   Number of built-in agent types (default: 4)
 
 Install: Add to ~/.claude/settings.json:
   { "statusLine": { "type": "command", "command": "~/.claude/scripts/statusline.sh" } }
@@ -164,7 +164,7 @@ AGENT_TOTAL_CACHE="/tmp/claude-statusline-agent-total.txt"
 AGENT_TOTAL_TTL=300
 # shellcheck disable=SC2034
 # BUILTIN_AGENTS is read by python3 subprocess via os.environ
-BUILTIN_AGENTS="${CLAUDE_BUILTIN_AGENTS:-5}"
+BUILTIN_AGENTS="${CLAUDE_BUILTIN_AGENTS:-4}"
 SYSTEM_AGENTS=""
 if [ -f "$AGENT_TOTAL_CACHE" ]; then
   CACHE_AGE_AT=$(( $(date +%s) - $(file_mtime "$AGENT_TOTAL_CACHE") ))
@@ -199,12 +199,51 @@ except:
   echo "$SYSTEM_AGENTS" > "$AGENT_TOTAL_CACHE"
 fi
 
-# --- Custom agent count (from ~/.claude/agents/) ---
-CUSTOM_AGENTS=0
-if [ -d "$HOME/.claude/agents" ]; then
-  CUSTOM_AGENTS=$(ls "$HOME/.claude/agents/"*.md 2>/dev/null | wc -l | tr -d ' ')
-fi
-TOTAL_AGENTS=$(( ${SYSTEM_AGENTS:-0} + ${CUSTOM_AGENTS:-0} ))
+# --- Deduplicated total: custom + project agents, minus non-agent docs and plugin dupes ---
+TOTAL_AGENTS=$(python3 -c "
+import os, glob
+
+# Collect plugin agent basenames (already counted in SYSTEM_AGENTS)
+plugin_names = set()
+try:
+    import json
+    plugins_path = os.path.expanduser('~/.claude/plugins/installed_plugins.json')
+    settings_path = os.path.expanduser('~/.claude/settings.json')
+    if os.path.exists(plugins_path) and os.path.exists(settings_path):
+        with open(plugins_path) as f:
+            data = json.load(f)
+        with open(settings_path) as f:
+            enabled = json.load(f).get('enabledPlugins', {})
+        for pid, entries in data.get('plugins', {}).items():
+            if not enabled.get(pid, True):
+                continue
+            path = entries[0].get('installPath', '') if entries else ''
+            d = os.path.join(path, 'agents')
+            if os.path.isdir(d):
+                for a in glob.glob(os.path.join(d, '*.md')):
+                    plugin_names.add(os.path.basename(a))
+except Exception:
+    pass
+
+# Custom agents: exclude protocol/config docs and plugin duplicates
+custom = 0
+agents_dir = os.path.expanduser('~/.claude/agents')
+if os.path.isdir(agents_dir):
+    for f in glob.glob(os.path.join(agents_dir, '*.md')):
+        name = os.path.basename(f)
+        if 'protocol' in name or name in plugin_names:
+            continue
+        custom += 1
+
+# Project-level agents (e.g. ./agents/**/\*.md, excluding pipelines/)
+project = 0
+if os.path.isdir('./agents'):
+    for f in glob.glob('./agents/**/*.md', recursive=True):
+        if '/pipelines/' not in f:
+            project += 1
+
+print(${SYSTEM_AGENTS:-0} + custom + project)
+" 2>/dev/null)
 
 # --- Subagent part: running-spawned-total ---
 AGENT_SPAWNED="${SESSION_AGENTS:-0}"

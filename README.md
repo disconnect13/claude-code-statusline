@@ -108,12 +108,34 @@ This works with any Claude Code setup. If you use subagents (Agent tool), runnin
 
 ## Customization
 
+### Plan tiers
+
+The 5-hour and weekly bars are **already plan-aware**: Claude Code sends pre-calculated `used_percentage` values from the Anthropic API via stdin, so the bars reflect your actual plan regardless of the variables below. You only need these if you rely on the `ccusage` fallback path (older Claude Code versions or offline use).
+
+| Plan             | `CLAUDE_PLAN`       | 5-hour tokens |
+|------------------|---------------------|---------------|
+| Claude Pro       | `pro`               | 12,500,000    |
+| Claude Max x5    | `max5`              | 62,500,000    |
+| Claude Max x20   | `max20` (default)   | 250,000,000   |
+| Max x20 buffered | `max20_buffered`    | 833,000,000   |
+
+Switch plans with a one-line edit in `~/.claude/settings.json`:
+
+```json
+"env": {
+  "CLAUDE_PLAN": "max5"
+}
+```
+
+Or set an exact token count with `CLAUDE_TOKEN_LIMIT` (overrides `CLAUDE_PLAN`).
+
 ### Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `CLAUDE_TOKEN_LIMIT` | `250000000` | 5-hour token limit for your plan. Default is calibrated for Claude Max 20x (250M tokens, manually verified). Override for other plans. |
-| `CLAUDE_BUILTIN_AGENTS` | `5` | Number of built-in agent types in total count |
+| `CLAUDE_PLAN` | `max20` | Plan preset. Accepts `pro`, `max5`, `max20`, `max20_buffered`. Drives the fallback limit when `CLAUDE_TOKEN_LIMIT` is unset. |
+| `CLAUDE_TOKEN_LIMIT` | `250000000` | Explicit 5-hour token limit in raw tokens. Overrides `CLAUDE_PLAN`. Default matches Max x20. |
+| `CLAUDE_BUILTIN_AGENTS` | `4` | Number of built-in agent types in total count. |
 
 ### Color Palette
 

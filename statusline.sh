@@ -4,8 +4,12 @@
 #
 # Shows: token usage %, context window %, agent ecosystem, weekly limits
 #
-# Default token limit (250M) is calibrated for the Claude Max 20x plan.
-# Override via CLAUDE_TOKEN_LIMIT env var for other plans.
+# Default fallback limit (250M) is calibrated for Claude Max 20x.
+# Use CLAUDE_PLAN=pro|max5|max20|max20_buffered to switch presets,
+# or CLAUDE_TOKEN_LIMIT for an explicit override.
+# Note: the 5hr and weekly bars are already plan-aware via stdin
+# rate_limits (from the Anthropic API). These vars only affect the
+# ccusage fallback path (older Claude Code / offline).
 #
 # Claude Code invokes this script after each assistant message,
 # permission change, or vim toggle (event-driven, debounced 300ms).
@@ -16,7 +20,7 @@
 #   - Rate limit %      (from stdin JSON rate_limits, fallback to ccusage cache)
 #   - Weekly (7-day) %  (from stdin JSON rate_limits.seven_day)
 
-VERSION="1.1.0"
+VERSION="1.2.0"
 
 # --- Help / Version flags ---
 case "${1:-}" in
@@ -32,8 +36,13 @@ Options:
   --version, -v    Show version number
 
 Environment variables:
-  CLAUDE_TOKEN_LIMIT      Token limit for your plan (default: 250000000 = Max 20x)
+  CLAUDE_PLAN             Plan preset: pro|max5|max20|max20_buffered (default: max20)
+  CLAUDE_TOKEN_LIMIT      Explicit 5-hour token limit (overrides CLAUDE_PLAN)
   CLAUDE_BUILTIN_AGENTS   Number of built-in agent types (default: 4)
+
+Note: the 5hr and weekly bars read stdin rate_limits from Claude Code,
+which is already plan-aware. CLAUDE_PLAN / CLAUDE_TOKEN_LIMIT only
+govern the ccusage fallback path (offline / older Claude Code).
 
 Install: Add to ~/.claude/settings.json:
   { "statusLine": { "type": "command", "command": "~/.claude/scripts/statusline.sh" } }
@@ -285,7 +294,10 @@ if not blocks:
 b = blocks[0]
 used = b.get('totalTokens', 0)
 remaining_min = b.get('projection', {}).get('remainingMinutes', 0)
-limit = int(os.environ.get('CLAUDE_TOKEN_LIMIT', '250000000'))
+PRESETS = {'pro': 12500000, 'max5': 62500000, 'max20': 250000000, 'max20_buffered': 833000000}
+explicit = os.environ.get('CLAUDE_TOKEN_LIMIT')
+plan = os.environ.get('CLAUDE_PLAN', 'max20').strip().lower()
+limit = int(explicit) if explicit else PRESETS.get(plan, 250000000)
 pct = (used / limit * 100) if limit > 0 else 0
 filled = min(int(pct / 20), 5)
 grn, ylw, red, dim, rst = '\033[38;5;108m', '\033[38;5;180m', '\033[38;5;174m', '\033[2m', '\033[0m'

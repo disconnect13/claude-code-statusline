@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0] - 2026-04-22
+
+### Added
+- `CLAUDE_PLAN` environment variable for friendly plan presets: `pro`, `max5`, `max20`, `max20_buffered`. Switch plans with a one-line edit in `settings.json` without having to memorize raw token counts.
+- README "Plan tiers" section documenting which plans are supported and clarifying that the 5hr and weekly bars are already plan-aware via stdin `rate_limits` (the env vars only govern the `ccusage` fallback path for offline / older Claude Code).
+
+### Fixed
+- README `CLAUDE_BUILTIN_AGENTS` default corrected from `5` to `4` to match the v1.1.0 code (statusline-setup is a system utility, not a user agent).
+
+### Notes
+- `CLAUDE_TOKEN_LIMIT` still works and takes precedence over `CLAUDE_PLAN` for users who want an exact token cap. Default remains `250000000` (Max x20) for backwards compatibility: no regression for existing v1.1.0 installs.
+
 ## [1.1.0] - 2026-04-14
 
 ### Fixed
